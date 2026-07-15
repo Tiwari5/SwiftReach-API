@@ -20,11 +20,10 @@ import java.util.Map;
 @CrossOrigin(origins = "*", allowedHeaders = "*", methods = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE, RequestMethod.OPTIONS})
 public class ChatController {
 
-    // 🚀 🔥 TWILIO MASTER CREDENTIALS KEYS LOCK
-    // TODO: Apne Twilio Console se real values yahan replace kar lena bhai!
+
     private static final String TWILIO_ACCOUNT_SID = System.getenv("TWILIO_SID") != null ? System.getenv("TWILIO_SID") : "YOUR_DUMMY_SID_FOR_GITHUB";
     private static final String TWILIO_AUTH_TOKEN = System.getenv("TWILIO_TOKEN") != null ? System.getenv("TWILIO_TOKEN") : "YOUR_DUMMY_TOKEN_FOR_GITHUB";
-    private static final String TWILIO_SANDBOX_NUMBER = "+16082002039";
+    private static final String TWILIO_SANDBOX_NUMBER = "+14155238886";
 
     @Autowired
     private ContactRepository contactRepository;
@@ -47,7 +46,7 @@ public class ChatController {
 
     private void dispatchRealWhatsAppMessage(String recipientPhone, String messageBody) {
         try {
-            // Numbers cleaning mapping: Ensures international prefix format is appended properly
+           
             String cleanPhone = recipientPhone.replaceAll("[^0-9]", "");
             if (!cleanPhone.startsWith("91") && cleanPhone.length() == 10) {
                 cleanPhone = "91" + cleanPhone;
