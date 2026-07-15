@@ -73,10 +73,10 @@ function App() {
 
   return (
     <div className="w-full min-h-screen bg-slate-900 flex flex-col antialiased overflow-hidden">
-      {/* GLOBAL TOP RIBBON COMPONENT STRIP */}
+
       <div className="w-full bg-slate-950 border-b border-slate-800 px-4 sm:px-6 h-12 flex justify-between items-center text-xs text-slate-300 fixed top-0 left-0 right-0 z-50 shadow-md">
         <span className="font-semibold tracking-wide flex items-center gap-2 truncate max-w-[60%]">
-          {/* Hamburger Menu Icon for Mobile View */}
+
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
             className="md:hidden text-slate-200 text-lg focus:outline-none p-1 bg-slate-800 rounded-lg mr-1"
@@ -92,7 +92,7 @@ function App() {
       </div>
 
       <div className="flex flex-1 pt-12 relative w-full h-[calc(100vh)] bg-slate-900 overflow-hidden">
-        {/* Responsive Sidebar Injection Trigger */}
+
         <Sidebar
           key={localStorage.getItem("companyId")}
           currentTab={currentTab}
@@ -101,7 +101,7 @@ function App() {
           setIsMobileOpen={setIsSidebarOpen}
         />
 
-        {/* Dynamic Margin Adjuster to avoid overlapping */}
+
         <div className="flex-1 p-2 sm:p-4 h-[calc(100vh-3rem)] bg-slate-900 overflow-y-auto box-border md:ml-64 w-full transition-all duration-300">
           <div className="w-full h-full rounded-xl sm:rounded-2xl bg-white border border-slate-200/40 overflow-hidden shadow-inner">
             {currentTab === 'inbox' && <Inbox />}

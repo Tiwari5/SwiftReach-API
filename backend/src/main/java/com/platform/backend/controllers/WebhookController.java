@@ -25,14 +25,13 @@ public class WebhookController {
             ObjectMapper mapper = new ObjectMapper();
             JsonNode rootNode = mapper.readTree(payloadBody);
 
-            // 🚀 STEP 1: Parse Company ID from JSON payload
             Long targetCompanyId = null;
             if (rootNode.has("company_id")) {
                 targetCompanyId = rootNode.get("company_id").asLong();
             }
 
             if (targetCompanyId == null) {
-                System.out.println("❌ Webhook Dropped: 'company_id' key missing.");
+                System.out.println("Webhook Dropped: 'company_id' key missing.");
                 return new ResponseEntity<>("MISSING_COMPANY_ID", HttpStatus.BAD_REQUEST);
             }
 
@@ -47,12 +46,11 @@ public class WebhookController {
                         String messageText = valueNode.get("messages").get(0).get("text").get("body").asText();
                         String customerName = valueNode.get("contacts").get(0).get("profile").get("name").asText();
 
-                        System.out.println("========== 🟢 WEBHOOK NATIVE ROUTING ==========");
+                        System.out.println("== WEBHOOK NATIVE ROUTING ==");
                         System.out.println("Company ID: " + targetCompanyId);
                         System.out.println("Customer: " + customerName + " (" + customerPhone + ")");
                         System.out.println("Message text: " + messageText);
 
-                        // 🚀 STEP 2: Duplicate check unique phone key directly
                         String checkContactSql = "SELECT id FROM contacts WHERE phone_number = ? LIMIT 1";
                         List<Map<String, Object>> existingContacts = jdbcTemplate.queryForList(checkContactSql, customerPhone);
 
@@ -65,10 +63,9 @@ public class WebhookController {
 
                             contactId = jdbcTemplate.queryForObject("SELECT LAST_INSERT_ID()", Long.class);
                         } else {
-                            // Phone number mil gaya -> Extract map key safely without fancy methods
+
                             Map<String, Object> row = existingContacts.get(0);
 
-                            // Try lowercase 'id', uppercase 'ID', or take first fallback value
                             if (row.containsKey("id")) {
                                 contactId = ((Number) row.get("id")).longValue();
                             } else if (row.containsKey("ID")) {
@@ -77,12 +74,10 @@ public class WebhookController {
                                 contactId = ((Number) row.values().iterator().next()).longValue();
                             }
 
-                            // Dynamic update statement
                             String updateContactSql = "UPDATE contacts SET updated_at = ?, company_id = ? WHERE id = ?";
                             jdbcTemplate.update(updateContactSql, LocalDateTime.now(), targetCompanyId, contactId);
                         }
 
-                        // 🚀 STEP 3: Insert message tracking metrics inside database
                         String insertMessageSql = "INSERT INTO messages (contact_id, sender, text_content, timestamp) VALUES (?, 'CUSTOMER', ?, ?)";
                         jdbcTemplate.update(insertMessageSql, contactId, messageText, LocalDateTime.now());
 

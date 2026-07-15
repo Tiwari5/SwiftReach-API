@@ -30,9 +30,6 @@ public class SuperAdminController {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    /**
-     * 📊 1. DYNAMIC SEARCH & FETCH ALL TENANTS ENDPOINT
-     */
     @GetMapping("/companies")
     public ResponseEntity<?> getAllCompanies(@RequestParam(value = "search", defaultValue = "") String search) {
         try {
@@ -45,9 +42,6 @@ public class SuperAdminController {
         }
     }
 
-    /**
-     * ➕ 2. AUTOMATED B2B CLIENT TENANT PROVISIONING ENDPOINT WITH SELECTED PLAN
-     */
     @PostMapping("/add-client")
     public ResponseEntity<?> addClient(@RequestBody Map<String, Object> payload) {
         try {
@@ -56,7 +50,6 @@ public class SuperAdminController {
             String email = (String) payload.get("email");
             String whatsappNo = (String) payload.get("whatsappNo");
 
-            // 🔥 FIX: Pulling assigned plan parameters dynamically from frontend dropdown payload
             String planType = payload.get("planType") != null ? (String) payload.get("planType") : "GROWTH";
             int maxContacts = payload.get("maxContacts") != null ? (int) payload.get("maxContacts") : 200;
 
@@ -72,7 +65,6 @@ public class SuperAdminController {
             LocalDateTime now = LocalDateTime.now();
             LocalDateTime oneYearLater = now.plusYears(1);
 
-            // 🔥 FIX: Plan type and max contacts are bound directly from the dynamic variables instead of hardcoded strings
             String insertCompanySql = "INSERT INTO companies (company_name, admin_email, password_hash, plan_type, max_contacts, total_contacts_created, plan_start_date, plan_end_date, expiry_date, is_active) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, true)";
             jdbcTemplate.update(insertCompanySql, companyName.trim(), email.trim(), generatedPassword, planType, maxContacts, now, oneYearLater, oneYearLater);
 
@@ -86,7 +78,7 @@ public class SuperAdminController {
             credentialsResponse.put("password", generatedPassword);
             credentialsResponse.put("companyId", generatedCompanyId.toString());
 
-            System.out.println("🎉 Provisioned client: " + generatedUsername + " with Plan: " + planType + " (" + maxContacts + " msgs)");
+            System.out.println("Provisioned client: " + generatedUsername + " with Plan: " + planType + " (" + maxContacts + " msgs)");
             return new ResponseEntity<>(credentialsResponse, HttpStatus.CREATED);
 
         } catch (Exception e) {

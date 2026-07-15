@@ -28,7 +28,7 @@ public class AuthController {
 
         if (userOpt.isPresent()) {
             User user = userOpt.get();
-            // Project Testing Phase standard clear-text comparison matching
+
             if (user.getPassword().equals(password)) {
                 Map<String, Object> response = new HashMap<>();
                 response.put("status", "SUCCESS");

@@ -68,7 +68,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
     setInputName(companyName === 'Default User' ? '' : companyName);
     setInputLogo(logoUrl);
     setIsSettingsOpen(true);
-    if(setIsMobileOpen) setIsMobileOpen(false); // Mobile view close drawer toggle
+    if(setIsMobileOpen) setIsMobileOpen(false);
   };
 
   const handleLogoFileChange = (e) => {
@@ -102,7 +102,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
       await axiosInstance.post(`https://swiftreach-backend.onrender.com/api/company/upgrade?tier=${tierName}&maxCap=${maxCap}`, {}, {
         headers: { 'X-Company-Id': activeCompanyId }
       });
-      alert(`🎉 Congratulations! Your plan has been successfully changed to ${tierName}`);
+      alert(`Congratulations! Your plan has been successfully changed to ${tierName}`);
       setIsPaywallOpen(false);
       fetchUsageStats();
     } catch (err) {
@@ -117,7 +117,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
 
   return (
     <>
-      {/* Backdrop overlay for mobile viewport */}
+
       {isMobileOpen && (
         <div
           className="fixed inset-0 bg-black/60 backdrop-blur-xs z-35 md:hidden"
@@ -129,7 +129,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
         ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}>
 
         <div className="flex flex-col flex-1 p-2 space-y-4 overflow-y-auto">
-          {/* BRANDING CARD COMPONENT */}
+
           <div onClick={openWorkspaceSettings} className="p-3 bg-slate-950 rounded-xl cursor-pointer hover:bg-slate-800/40 transition-all flex items-center gap-3 group">
             <img src={logoUrl} alt="Logo" className="w-10 h-10 rounded-xl object-cover ring-2 ring-emerald-500/20 group-hover:ring-emerald-400 transition-all"/>
             <div className="overflow-hidden">
@@ -138,7 +138,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
             </div>
           </div>
 
-          {/* TAB WORKSPACE SELECTIONS */}
+
           <div className="space-y-1 flex flex-col">
             {[{ id: 'inbox', label: 'Inbox Messages' }, { id: 'campaigns', label: 'Bulk Broadcast' }].map((item) => (
               <button key={item.id} onClick={() => handleTabSelect(item.id)} className={`w-full flex items-center px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${currentTab === item.id ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-400 hover:bg-slate-800/60'}`}>{item.label}</button>
@@ -146,7 +146,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
           </div>
         </div>
 
-        {/* LOWER POSITION: Progress Quota Widget Bar Layout */}
+
         <div className="p-2 space-y-2 bg-slate-900 border-t border-slate-800/60">
           <div onClick={() => { setIsPaywallOpen(true); if(setIsMobileOpen) setIsMobileOpen(false); }} className="p-3 mx-1 rounded-xl bg-slate-950 border border-slate-800/80 hover:border-amber-500/30 cursor-pointer transition-all group">
             <div className="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-wider">
@@ -162,7 +162,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
           <button onClick={openWorkspaceSettings} className="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 px-4 rounded-xl transition-all border border-slate-700/50">⚙️ Workspace Settings</button>
         </div>
 
-        {/* PLAN MODAL RESPONSIVE FRAMEWORK */}
+
         {isPaywallOpen && (
           <div className="fixed inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center z-50 p-4 sm:p-6 overflow-y-auto">
             <div className="bg-slate-900 border border-slate-800 w-full max-w-5xl rounded-3xl p-4 sm:p-8 shadow-2xl relative text-slate-100 my-auto">
@@ -189,7 +189,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
                   </div>
                 </div>
 
-                {/* PRO */}
+
                 <div className="border-2 border-emerald-500 bg-slate-950 p-5 sm:p-6 rounded-3xl flex flex-col justify-between relative shadow-2xl transition-all duration-300 group">
                   <span className="absolute -top-3 right-6 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[9px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded shadow-md">Best Value</span>
                   <div>
@@ -203,7 +203,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
                   </div>
                 </div>
 
-                {/* BUSINESS */}
+
                 <div className="border border-slate-800 bg-slate-950/40 p-5 sm:p-6 rounded-3xl flex flex-col justify-between hover:border-purple-500/30 hover:bg-slate-950/80 transition-all duration-300 group text-left">
                   <div>
                     <div className="flex justify-between items-start">
@@ -223,7 +223,7 @@ const Sidebar = ({ currentTab, setCurrentTab, isMobileOpen, setIsMobileOpen }) =
           </div>
         )}
 
-        {/* BRANDING MODAL */}
+
         {isSettingsOpen && (
           <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
             <div className="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-6 shadow-2xl relative text-left">

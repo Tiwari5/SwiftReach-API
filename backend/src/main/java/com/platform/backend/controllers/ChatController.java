@@ -24,7 +24,7 @@ public class ChatController {
     // TODO: Apne Twilio Console se real values yahan replace kar lena bhai!
     private static final String TWILIO_ACCOUNT_SID = System.getenv("TWILIO_SID") != null ? System.getenv("TWILIO_SID") : "YOUR_DUMMY_SID_FOR_GITHUB";
     private static final String TWILIO_AUTH_TOKEN = System.getenv("TWILIO_TOKEN") != null ? System.getenv("TWILIO_TOKEN") : "YOUR_DUMMY_TOKEN_FOR_GITHUB";
-    private static final String TWILIO_SANDBOX_NUMBER = "+14155238886"; // Universal sender format
+    private static final String TWILIO_SANDBOX_NUMBER = "+16082002039";
 
     @Autowired
     private ContactRepository contactRepository;
@@ -35,19 +35,16 @@ public class ChatController {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    // Static Block to automatically initialize Twilio SDK connection pooling on startup
     static {
         try {
             Twilio.init(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN);
-            System.out.println("📶 Twilio Global WhatsApp Cloud Gateway initialized successfully.");
+            System.out.println("Twilio Global WhatsApp Cloud Gateway initialized successfully.");
         } catch (Exception e) {
-            System.out.println("❌ Critical: Twilio initialization token credentials error.");
+            System.out.println("Critical: Twilio initialization token credentials error.");
         }
     }
 
-    /**
-     * 🛰️ UTILITY METHOD: Direct real-time message dispatcher payload trigger to actual phone lines
-     */
+
     private void dispatchRealWhatsAppMessage(String recipientPhone, String messageBody) {
         try {
             // Numbers cleaning mapping: Ensures international prefix format is appended properly
@@ -62,9 +59,9 @@ public class ChatController {
                     messageBody
             ).create();
 
-            System.out.println("🛰️ Live Stream Delivered: Packet dispatched to whatsapp:+" + cleanPhone);
+            System.out.println("Live Stream Delivered: Packet dispatched to whatsapp:+" + cleanPhone);
         } catch (Exception e) {
-            System.err.println("❌ Twilio Network/Opt-in drop bypass check log: " + e.getMessage());
+            System.err.println("Twilio Network/Opt-in drop bypass check log: " + e.getMessage());
         }
     }
 
@@ -110,13 +107,6 @@ public class ChatController {
         }
     }
 
-    /**
-     * ⚡ UPDATE CONTACT STATUS (OPEN / RESOLVED)
-     * 🔥 FIXED: Added explicit transactional propagation bounds straight to controller level proxy handler
-     */
-    /**
-     * ⚡ UPDATE CONTACT STATUS (OPEN / RESOLVED)
-     */
     @Transactional
     @PutMapping("/{contactId}/status")
     public ResponseEntity<?> updateContactStatus(
@@ -126,7 +116,7 @@ public class ChatController {
         try {
             String upperStatus = status.toUpperCase().trim();
 
-            // Fires native status modifier
+
             int rowsUpdated = contactRepository.updateContactStatusIsolated(contactId, upperStatus, companyId);
 
             if (rowsUpdated > 0) {
@@ -177,10 +167,6 @@ public class ChatController {
         }
     }
 
-    /**
-     * 📥 AGENT MANUAL REPLY ACTION
-     * 🔥 DISPATCHES ATOMIC LIVE WHATSAPP MESSAGE DIRECTLY TO THE RECIPIENT PHONE CELL!
-     */
     @PostMapping("/reply/{contactId}")
     public ResponseEntity<?> sendAgentReply(
             @PathVariable Long contactId,
@@ -191,11 +177,10 @@ public class ChatController {
             String messageText = payload.get("message");
             LocalDateTime now = LocalDateTime.now();
 
-            // Fetch recipient target phone details straight from contact ID reference row block
+
             Map<String, Object> targetContact = jdbcTemplate.queryForMap("SELECT phone_number FROM contacts WHERE id = ? LIMIT 1", contactId);
             String recipientPhone = (String) targetContact.get("phone_number");
 
-            // 1. Log response inside database memory tables layout structures
             String insertMsgSql = "INSERT INTO messages (contact_id, sender, text_content, timestamp, is_read) VALUES (?, 'AGENT', ?, ?, true)";
             jdbcTemplate.update(insertMsgSql, contactId, messageText, now);
 
@@ -204,7 +189,6 @@ public class ChatController {
             String incrementQuotaSql = "UPDATE companies SET total_contacts_created = total_contacts_created + 1 WHERE id = ?";
             jdbcTemplate.update(incrementQuotaSql, companyId);
 
-            // 2. 🔥 LIVE HIT TRIPPED: Sends message directly out via real-time satellite endpoints
             dispatchRealWhatsAppMessage(recipientPhone, messageText);
 
             return ResponseEntity.ok("MESSAGE_TRANSMITTED_AND_COUNTER_LOCKED");
@@ -227,10 +211,6 @@ public class ChatController {
         }
     }
 
-    /**
-     * 🚀 BULK BROADCAST CAMPAIGN TRANSMITTER HANDLER
-     * 🔥 DISPATCHES DYNAMIC CONTEXT MESSAGES VIA BATCH EXECUTION IN REAL-TIME!
-     */
     @PostMapping("/broadcast")
     public ResponseEntity<?> triggerBulkBroadcastCampaign(
             @RequestBody Map<String, Object> payload,
@@ -267,7 +247,6 @@ public class ChatController {
                     jdbcTemplate.update(insertMsgSql, contactRowId, finalCustomizedText, now);
                 }
 
-                // 🔥 LIVE HIT TRIPPED: Automatically schedules out broadcast text inside loop thread streams
                 dispatchRealWhatsAppMessage(phoneNumber, finalCustomizedText);
             }
 

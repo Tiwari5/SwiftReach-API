@@ -23,10 +23,6 @@ public class CompanyController {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    /**
-     * 📊 A. FETCH CURRENT SUBSCRIPTION DATA USAGE
-     * Calculates data usage and updates progress bar seamlessly
-     */
     @GetMapping("/usage")
     public ResponseEntity<?> getCompanyUsage(@RequestHeader("X-Company-Id") Long companyId) {
         Optional<Company> companyOpt = companyRepository.findById(companyId);
@@ -40,8 +36,6 @@ public class CompanyController {
             usageMap.put("maxContacts", company.getMaxContacts());
             usageMap.put("totalContactsCreated", company.getTotalContactsCreated());
 
-            // 🔥 FIX: Using native JDBC fallback to extract logo_data straight from DB row
-            // This completely bypasses the missing getLogoData() symbol method crash in Company model!
             try {
                 String logoSql = "SELECT logo_data FROM companies WHERE id = ?";
                 String dbLogo = jdbcTemplate.queryForObject(logoSql, String.class, companyId);
@@ -51,7 +45,6 @@ public class CompanyController {
                 usageMap.put("logoData", "");
             }
 
-            // Progress tracking calculator logic
             double usagePercent = 0.0;
             if (company.getMaxContacts() > 0) {
                 usagePercent = ((double) company.getTotalContactsCreated() / company.getMaxContacts()) * 100;
@@ -64,10 +57,6 @@ public class CompanyController {
         return new ResponseEntity<>("Company profile mismatch!", HttpStatus.NOT_FOUND);
     }
 
-    /**
-     * ⚡ B. DYNAMIC UPGRADE SUBSCRIPTION PLAN
-     * Updates selection tier directly to client dashboard inside database
-     */
     @PostMapping("/upgrade")
     public ResponseEntity<?> upgradeSubscriptionPlan(
             @RequestParam("tier") String tier,
@@ -76,7 +65,6 @@ public class CompanyController {
         try {
             System.out.println("⚡ Subscription Engine: Upgrading Tenant ID: " + companyId + " to Tier -> " + tier);
 
-            // Native update call to cleanly bypass strict ORM state locks
             String sql = "UPDATE companies SET plan_type = ?, max_contacts = ? WHERE id = ?";
             jdbcTemplate.update(sql, tier.toUpperCase(), maxCap, companyId);
 
@@ -87,10 +75,6 @@ public class CompanyController {
         }
     }
 
-    /**
-     * ⚙️ C. LIVE ACCOUNT BRANDING PROFILE SETTINGS
-     * Saves updated customized company name and base64 log string
-     */
     @PostMapping("/update-branding")
     public ResponseEntity<?> updateCompanyBranding(
             @RequestBody Map<String, String> payload,

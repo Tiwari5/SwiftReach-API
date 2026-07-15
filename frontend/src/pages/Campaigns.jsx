@@ -71,11 +71,11 @@ const Campaigns = () => {
 
   const handleLaunchCampaign = async () => {
     if (fileData.length === 0) {
-      alert("🚨 No valid contacts loaded!");
+      alert("No valid contacts loaded!");
       return;
     }
     if (!messageContent.trim()) {
-      alert("🚨 Message content content template cannot be blank!");
+      alert("Message content content template cannot be blank!");
       return;
     }
 
@@ -91,7 +91,7 @@ const Campaigns = () => {
       const maxLimit = usageRes.data.maxContacts || 200;
 
       if (currentUsed + fileData.length > maxLimit) {
-        alert(`🚨 Limit Exceeded: Quota has only ${maxLimit - currentUsed} left!`);
+        alert(`Limit Exceeded: Quota has only ${maxLimit - currentUsed} left!`);
         setLoading(false);
         return;
       }

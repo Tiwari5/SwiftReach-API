@@ -8,7 +8,6 @@ import java.util.List;
 @Repository
 public interface MessageRepository extends JpaRepository<Message, Long> {
 
-    // 🔥 FIX: Deep field navigation naming convention applied
     List<Message> findByContact_IdOrderByTimestampAsc(Long contactId);
 
     void deleteByContact_Id(Long contactId);

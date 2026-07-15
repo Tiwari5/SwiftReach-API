@@ -133,11 +133,11 @@ const Inbox = () => {
   return (
     <div className="flex h-full bg-slate-950 text-slate-100 font-sans overflow-hidden w-full relative">
 
-      {/* 1. LEFT COLUMN: THREAD LIST (Hidden on mobile if a contact is selected) */}
+
       <div className={`w-full md:w-80 border-r border-slate-800 flex flex-col bg-slate-900/60 h-full flex-shrink-0
         ${selectedContact ? 'hidden md:flex' : 'flex'}`}>
 
-        {/* TABS HEADER */}
+
         <div className="flex bg-slate-950 border-b border-slate-800 p-2 gap-1 text-[11px] font-black tracking-wider flex-shrink-0">
           {['OPEN', 'RESOLVED'].map((tab) => {
             const count = contacts.filter(c => {
@@ -160,7 +160,7 @@ const Inbox = () => {
           })}
         </div>
 
-        {/* ACTIVE CONTACT FLOW MATRIX PORT */}
+
         <div className="flex-1 overflow-y-auto divide-y divide-slate-800/40">
           {loadingContacts ? (
             <p className="p-4 text-xs text-slate-500">Syncing communication modules channels core...</p>
@@ -188,15 +188,15 @@ const Inbox = () => {
         </div>
       </div>
 
-      {/* 2. RIGHT COLUMN: CONVERSATION PANE (Full screen on mobile if active) */}
+
       <div className={`flex-1 flex flex-col bg-slate-950 relative h-full w-full
         ${selectedContact ? 'flex' : 'hidden md:flex'}`}>
         {selectedContact ? (
           <>
-            {/* PANEL CONTROL HEADER BAR STRIP WINDOW */}
+
             <div className="p-3 sm:p-4 bg-slate-900/40 border-b border-slate-800 flex flex-col sm:flex-row gap-3 justify-between sm:items-center z-10 flex-shrink-0">
               <div className="flex items-center gap-2">
-                {/* Mobile Back Button layout */}
+
                 <button
                   onClick={() => setSelectedContact(null)}
                   className="md:hidden text-slate-400 hover:text-white font-bold text-lg pr-2"
@@ -209,7 +209,7 @@ const Inbox = () => {
                 </div>
               </div>
 
-              {/* ACTION BUTTONS STRIPS RESPONSIVE TRANSITION */}
+
               <div className="flex items-center justify-between sm:justify-end gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
                 <div className="flex items-center gap-1">
                   <button
@@ -232,7 +232,7 @@ const Inbox = () => {
               </div>
             </div>
 
-            {/* TIMELINE VIEWPORTS */}
+
             <div className="flex-1 overflow-y-auto p-4 space-y-3.5 flex flex-col bg-slate-950/40">
               {chatHistory.map((msg) => {
                 const isAgent = msg.sender === 'AGENT';
