@@ -72,9 +72,9 @@ const SuperAdminDashboard = () => {
       <div className="flex justify-between items-center mb-8">
         <div>
           <h1 className="text-3xl font-black bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">
-            🛡️ Super Admin Control Suite
+            Admin Dashboard
           </h1>
-          <p className="text-slate-400 text-sm mt-1">Manage B2B pipelines, lifecycle monitors, and client registration keys.</p>
+          <p className="text-slate-400 text-sm mt-1">Manage B2B pipelines, live monitors, and client registration.</p>
         </div>
 
         <button
@@ -155,25 +155,25 @@ const SuperAdminDashboard = () => {
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 shadow-2xl relative">
             <button onClick={() => setIsModalOpen(false)} className="absolute top-4 right-4 text-slate-400 hover:text-white font-bold text-lg">✕</button>
-            <h3 className="text-xl font-black mb-4 text-white">Create B2B Tenant Profile</h3>
+            <h3 className="text-xl font-black mb-4 text-white">Create Client Profile</h3>
 
             {!generatedCreds ? (
               <form onSubmit={handleFormSubmit} className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Company Name</label>
-                  <input type="text" required placeholder="Zepto / Zudio" value={formData.companyName} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-sm outline-none focus:border-indigo-500 text-white" onChange={(e) => setFormData({...formData, companyName: e.target.value})} />
+                  <input type="text" required placeholder="Enter Company Name" value={formData.companyName} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-sm outline-none focus:border-indigo-500 text-white" onChange={(e) => setFormData({...formData, companyName: e.target.value})} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Client Full Name</label>
-                  <input type="text" required placeholder="Abhishek Tiwari" value={formData.clientName} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-sm outline-none focus:border-indigo-500 text-white" onChange={(e) => setFormData({...formData, clientName: e.target.value})} />
+                  <input type="text" required placeholder="Enter Name" value={formData.clientName} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-sm outline-none focus:border-indigo-500 text-white" onChange={(e) => setFormData({...formData, clientName: e.target.value})} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Business Email Address</label>
-                  <input type="email" required placeholder="admin@workspace.com" value={formData.email} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-sm outline-none focus:border-indigo-500 text-white" onChange={(e) => setFormData({...formData, email: e.target.value})} />
+                  <input type="email" required placeholder="Enter Email" value={formData.email} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-sm outline-none focus:border-indigo-500 text-white" onChange={(e) => setFormData({...formData, email: e.target.value})} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Official WhatsApp Number</label>
-                  <input type="text" required placeholder="91XXXXXXXXXX" value={formData.whatsappNo} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-sm outline-none focus:border-indigo-500 text-white" onChange={(e) => setFormData({...formData, whatsappNo: e.target.value})} />
+                  <input type="text" required placeholder="Enter Number" value={formData.whatsappNo} className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-sm outline-none focus:border-indigo-500 text-white" onChange={(e) => setFormData({...formData, whatsappNo: e.target.value})} />
                 </div>
 
                 {/* 🔥 NEW FEATURE: SELECT PLAN DROPDOWN */}
@@ -194,12 +194,12 @@ const SuperAdminDashboard = () => {
               </form>
             ) : (
               <div className="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-4 text-center space-y-4">
-                <p className="text-xs text-emerald-400 font-bold uppercase tracking-wider">🎉 Account Created Successfully!</p>
+                <p className="text-xs text-emerald-400 font-bold uppercase tracking-wider">Account Created Successfully!</p>
                 <div className="text-left bg-slate-950 p-3 rounded-lg font-mono text-xs space-y-2 text-slate-300">
                   <p><strong>Username:</strong> <span className="text-indigo-400">{generatedCreds.username}</span></p>
                   <p><strong>Password:</strong> <span className="text-amber-400">{generatedCreds.password}</span></p>
                 </div>
-                <button onClick={() => setIsModalOpen(false)} className="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-lg text-xs font-bold w-full transition-all">Close Control Panel</button>
+                <button onClick={() => setIsModalOpen(false)} className="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-lg text-xs font-bold w-full transition-all">Close </button>
               </div>
             )}
           </div>

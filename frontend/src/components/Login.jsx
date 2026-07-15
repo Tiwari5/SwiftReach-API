@@ -43,11 +43,11 @@ const Login = ({ isAdminRoute, onLoginSuccess }) => {
     <div className={`min-h-screen flex items-center justify-center font-sans ${isAdminRoute ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'}`}>
       <div className={`w-full max-w-md p-8 rounded-2xl shadow-2xl border ${isAdminRoute ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
         <div className="text-center mb-6">
-          <span className="text-3xl">{isAdminRoute ? '🛡️' : '💼'}</span>
+          <span className="text-3xl">{isAdminRoute ? '' : ''}</span>
           <h2 className="text-2xl font-black mt-2 tracking-tight">
-            {isAdminRoute ? 'Super Admin Gateway' : 'Client Identity Hub'}
+            {isAdminRoute ? 'Admin Login' : 'Client Login'}
           </h2>
-          <p className="text-xs text-slate-400 mt-1">Enterprise Automation Portal Verification Core</p>
+          <p className="text-xs text-slate-400 mt-1">Admin Verification System </p>
         </div>
 
         {error && (
@@ -58,7 +58,7 @@ const Login = ({ isAdminRoute, onLoginSuccess }) => {
 
         <form onSubmit={handleLoginSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Secure Username</label>
+            <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Username</label>
             <input
               type="text"
               required
@@ -70,7 +70,7 @@ const Login = ({ isAdminRoute, onLoginSuccess }) => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Access Pass Key</label>
+            <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Password</label>
             <input
               type="password"
               required
@@ -86,7 +86,7 @@ const Login = ({ isAdminRoute, onLoginSuccess }) => {
             disabled={loading}
             className={`w-full py-2.5 rounded-xl font-bold text-sm transition-all shadow-md ${isAdminRoute ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-900/30' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-900/20'}`}
           >
-            {loading ? 'Validating Keys...' : 'Authenticate Platform Access'}
+            {loading ? 'Validating Keys...' : 'Login'}
           </button>
         </form>
       </div>

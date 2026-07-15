@@ -141,12 +141,12 @@ const Campaigns = () => {
     <div className="p-8 bg-slate-900 min-h-full font-sans text-slate-100">
       <div className="mb-6">
         <h2 className="text-2xl font-black text-white">Launch Campaign</h2>
-        <p className="text-xs text-slate-400 mt-1">Upload an Excel (.xlsx) or CSV data sheet file below to trigger automated custom message dispatch pipelines.</p>
+        <p className="text-xs text-slate-400 mt-1">Upload an Contact file to Broadcasting messages.</p>
       </div>
 
       <div className="space-y-6 max-w-2xl bg-slate-950/40 p-6 rounded-2xl border border-slate-800">
         <div>
-          <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Select Contacts File (Excel / CSV / TXT):</label>
+          <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Select Contacts File :</label>
           <div className="flex items-center gap-3 bg-slate-950 border border-slate-800 p-3 rounded-xl">
             <input
               type="file"
@@ -156,7 +156,7 @@ const Campaigns = () => {
             />
           </div>
           {fileData.length > 0 && (
-            <p className="text-xs text-emerald-400 font-bold mt-2">📊 Filtered Queue: {fileData.length} clean unique rows ready for dispatch.</p>
+            <p className="text-xs text-emerald-400 font-bold mt-2">Filtered Queue: {fileData.length} clean unique rows ready for dispatch.</p>
           )}
         </div>
 
@@ -176,12 +176,12 @@ const Campaigns = () => {
           disabled={loading}
           className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-800 text-white font-black py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/30"
         >
-          {loading ? "⚙️ Dispatching Clean Streaming Pipelines..." : "🚀 Launch Bulk Campaign"}
+          {loading ? "Dispatching Clean Streaming Pipelines..." : "Launch Bulk Campaign"}
         </button>
 
         {successStatus && (
           <div className="bg-emerald-500/10 border border-emerald-500/20 p-3.5 rounded-xl text-xs font-bold text-emerald-400">
-            ✅ Campaign initialization pipeline successfully launched! Unique rows processed and quota updated.
+            Campaign successfully launched!
           </div>
         )}
       </div>

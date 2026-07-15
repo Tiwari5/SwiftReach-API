@@ -62,7 +62,7 @@ function App() {
     return (
       <div className="w-full min-h-screen bg-slate-950 flex flex-col antialiased">
         <div className="w-full bg-slate-900 border-b border-slate-800 px-6 h-12 flex justify-between items-center text-xs text-slate-300">
-          <span className="font-semibold tracking-wide">🛡️ Super-Admin Control Panel: <strong className="text-indigo-400 font-mono">{user.username}</strong></span>
+          <span className="font-semibold tracking-wide">Control Panel: <strong className="text-indigo-400 font-mono">{user.username}</strong></span>
           <button onClick={handleLogout} className="bg-slate-800 hover:bg-rose-600 px-3 py-1.5 rounded-xl font-bold text-slate-300 border border-slate-700/50 transition-all">Logout</button>
         </div>
         <div className="flex-1 w-full bg-slate-950"><SuperAdminDashboard /></div>

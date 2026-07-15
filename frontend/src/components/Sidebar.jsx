@@ -130,7 +130,7 @@ const Sidebar = ({ currentTab, setCurrentTab }) => {
 
         {/* TAB WORKSPACE SELECTIONS */}
         <div className="space-y-1 flex flex-col">
-          {[{ id: 'inbox', label: '📥 Team Inbox' }, { id: 'campaigns', label: '📢 Bulk Broadcast' }].map((item) => (
+          {[{ id: 'inbox', label: 'Inbox Messages' }, { id: 'campaigns', label: 'Bulk Broadcast' }].map((item) => (
             <button key={item.id} onClick={() => setCurrentTab(item.id)} className={`w-full flex items-center px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${currentTab === item.id ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-400 hover:bg-slate-800/60'}`}>{item.label}</button>
           ))}
         </div>
