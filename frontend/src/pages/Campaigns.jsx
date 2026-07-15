@@ -105,7 +105,7 @@ const Campaigns = () => {
     setSuccessStatus(false);
 
     try {
-      const usageRes = await axiosInstance.get('http://localhost:8080/api/company/usage', {
+      const usageRes = await axiosInstance.get('https://swiftreach-backend.onrender.com/api/company/usage', {
         headers: { 'X-Company-Id': activeCompanyId }
       });
 
@@ -119,7 +119,7 @@ const Campaigns = () => {
       }
 
       // Send sanitized array to backend matrix
-      await axiosInstance.post('http://localhost:8080/api/contacts/broadcast', {
+      await axiosInstance.post('https://swiftreach-backend.onrender.com/api/contacts/broadcast', {
         contacts: fileData,
         messageTemplate: messageContent.trim()
       }, {

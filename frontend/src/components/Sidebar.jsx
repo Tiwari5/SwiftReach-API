@@ -29,7 +29,7 @@ const Sidebar = ({ currentTab, setCurrentTab }) => {
       return;
     }
     try {
-      const res = await axiosInstance.get('http://localhost:8080/api/company/usage', {
+      const res = await axiosInstance.get('https://swiftreach-backend.onrender.com/api/company/usage', {
         headers: { 'X-Company-Id': activeCompanyId }
       });
 
@@ -87,7 +87,7 @@ const Sidebar = ({ currentTab, setCurrentTab }) => {
   const handleSaveBranding = async () => {
     const finalName = inputName.trim() === "" ? "Default User" : inputName.trim();
     try {
-      await axiosInstance.post('http://localhost:8080/api/company/update-branding', {
+      await axiosInstance.post('https://swiftreach-backend.onrender.com/api/company/update-branding', {
         companyName: finalName,
         logoData: inputLogo
       }, {
@@ -104,7 +104,7 @@ const Sidebar = ({ currentTab, setCurrentTab }) => {
 
   const handleUpgradePlan = async (tierName, maxCap) => {
     try {
-      await axiosInstance.post(`http://localhost:8080/api/company/upgrade?tier=${tierName}&maxCap=${maxCap}`, {}, {
+      await axiosInstance.post(`https://swiftreach-backend.onrender.com/api/company/upgrade?tier=${tierName}&maxCap=${maxCap}`, {}, {
         headers: { 'X-Company-Id': activeCompanyId }
       });
       alert(`🎉 Congratulations! Your plan has been successfully changed to ${tierName}`);

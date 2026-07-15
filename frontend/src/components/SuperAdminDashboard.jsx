@@ -21,7 +21,7 @@ const SuperAdminDashboard = () => {
 
   const fetchCompanies = async (search = '') => {
     try {
-      const res = await axiosInstance.get(`http://localhost:8080/api/admin/companies?search=${search}`);
+      const res = await axiosInstance.get(`https://swiftreach-backend.onrender.com/api/admin/companies?search=${search}`);
       setCompanies(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       console.error("Superadmin master tracking feed sync failure logs:", err);
@@ -59,7 +59,7 @@ const SuperAdminDashboard = () => {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axiosInstance.post('http://localhost:8080/api/admin/add-client', formData);
+      const res = await axiosInstance.post('https://swiftreach-backend.onrender.com/api/admin/add-client', formData);
       setGeneratedCreds(res.data);
       fetchCompanies(searchQuery);
     } catch (err) {

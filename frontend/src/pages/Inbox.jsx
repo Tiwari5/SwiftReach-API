@@ -16,7 +16,7 @@ const Inbox = () => {
   // A. FETCH MASTER CONTACTS WITH UNREAD COUNTS LOGS
   const fetchContactsPoll = async () => {
     try {
-      const response = await axiosInstance.get('http://localhost:8080/api/contacts', {
+      const response = await axiosInstance.get('https://swiftreach-backend.onrender.com/api/contacts', {
         headers: { 'X-Company-Id': activeCompanyId }
       });
       const fetchedData = Array.isArray(response.data) ? response.data : [];
@@ -55,7 +55,7 @@ const Inbox = () => {
     setSelectedContact(contact);
     setChatHistory([]);
     try {
-      const response = await axiosInstance.get(`http://localhost:8080/api/contacts/messages/${contact.id}`, {
+      const response = await axiosInstance.get(`https://swiftreach-backend.onrender.com/api/contacts/messages/${contact.id}`, {
         headers: { 'X-Company-Id': activeCompanyId }
       });
       setChatHistory(Array.isArray(response.data) ? response.data : []);
@@ -69,7 +69,7 @@ const Inbox = () => {
     if (!selectedContact) return;
 
     const interval = setInterval(() => {
-      axiosInstance.get(`http://localhost:8080/api/contacts/messages/${selectedContact.id}`, {
+      axiosInstance.get(`https://swiftreach-backend.onrender.com/api/contacts/messages/${selectedContact.id}`, {
         headers: { 'X-Company-Id': activeCompanyId }
       })
       .then(res => setChatHistory(Array.isArray(res.data) ? res.data : [])) // Fixed state setter handler
@@ -85,7 +85,7 @@ const Inbox = () => {
       // Direct dynamic mapping syntax config to strictly avoid network execution breaks
       await axiosInstance({
         method: 'put',
-        url: `http://localhost:8080/api/contacts/${contactId}/status`,
+        url: `https://swiftreach-backend.onrender.com/api/contacts/${contactId}/status`,
         params: { status: targetStatus },
         headers: { 'X-Company-Id': activeCompanyId }
       });
@@ -110,7 +110,7 @@ const Inbox = () => {
     setReplyText('');
 
     try {
-      await axiosInstance.post(`http://localhost:8080/api/contacts/reply/${selectedContact.id}`, {
+      await axiosInstance.post(`https://swiftreach-backend.onrender.com/api/contacts/reply/${selectedContact.id}`, {
         message: textPayload
       }, {
         headers: { 'X-Company-Id': activeCompanyId }
@@ -130,7 +130,7 @@ const Inbox = () => {
     if (!confirmDelete) return;
 
     try {
-      await axiosInstance.delete(`http://localhost:8080/api/contacts/${selectedContact.id}`, {
+      await axiosInstance.delete(`https://swiftreach-backend.onrender.com/api/contacts/${selectedContact.id}`, {
         headers: { 'X-Company-Id': activeCompanyId }
       });
       alert("Chat logs dropped!");
